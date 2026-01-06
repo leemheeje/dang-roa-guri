@@ -1,72 +1,54 @@
+import styled from 'styled-components'
 import BsButton from '@/components/common/BsButton'
-import BsModal from '@/components/common/BsModal'
+import BsInputField from '@/components/common/BsInputField'
 import LayoutHeader, {TYPE_KEYNAME} from '@/components/LayoutHeader'
+import {_toCSSUnit, typo, color} from '@/styles'
+import {KEY_NAME} from '@/styles/foundation/typo'
 import {useState} from 'react'
-import {useModal} from '@/contexts/ModalContext'
+import StringUtil from '@/utils/StringUtil'
 
 export default function Authentication() {
+  const [localValue, setLocalValue] = useState<string>(StringUtil.formatPhoneNumber('01097376377'))
   const imgThmb = new URL('@/assets/images/img_thb001.png', import.meta.url).href
-  const [popOpen, setPopOpen] = useState(false)
-  const openModal = useModal()
-  function onClose(e?: React.MouseEvent<HTMLButtonElement>) {
-    console.log(e)
-    setPopOpen(false)
-  }
 
-  function testmodal() {
-    openModal({
-      title: '2',
-      body: '컨텐츠영역',
-      onHide: () => {
-        alert(2)
-      },
-      onConfirm: (item: any, onClose: any) => {
-        alert(1)
-        onClose(item)
-      }
-    })
+  function handleChange(e: React.FormEvent<HTMLInputElement>) {
+    const {value} = e.target as HTMLInputElement
+    setLocalValue(StringUtil.formatPhoneNumber(value))
   }
 
   return (
     <>
-      <button onClick={() => testmodal()}>onModalonModalonModal</button>
-      <button onClick={() => setPopOpen(true)}>
-        탈퇴하기
-        {JSON.stringify(popOpen)}
-      </button>
-      ;
-      <BsModal show={popOpen} onHide={onClose}>
-        <BsModal.Header>안녕하세요-타이틀</BsModal.Header>
-        <BsModal.Body>
-          안녕하세요
-          <br />
-          안녕하세요
-          <br />
-          안녕하세요
-          <br />
-          안녕하세요
-          <br />
-          안녕하세요
-          <br />
-          안녕하세요
-          <br />
-          안녕하세요
-          <br />
-          안녕하세요
-          <br />
-          안녕하세요
-          <br />
-          안녕하세요
-          <br />
-        </BsModal.Body>
-        <BsModal.Footer>
-          <button onClick={onClose}>닫기</button>
-        </BsModal.Footer>
-      </BsModal>
       <LayoutHeader type={TYPE_KEYNAME.TYPE1} />
-      <img src={imgThmb} alt="" />
-      <img src="./images/image001.png" alt="" />
+      <Wrapping>
+        <LayoutTop>
+          <HeadingFont>
+            자주 가는 가게의 혜택을
+            <br />
+            단골링크에서 한 번에 모아드려요.
+          </HeadingFont>
+          <ContentFont>쿠폰을 사용하기 전에 간단한 본인확인이 필요해요.</ContentFont>
+          <BsInputField value={localValue} onChange={handleChange} />
+        </LayoutTop>
+        <img src={imgThmb} alt="" />
+      </Wrapping>
       <BsButton to="/main">확인</BsButton>
     </>
   )
 }
+
+const Wrapping = styled.div`
+  padding: 0 ${_toCSSUnit('20px')};
+`
+const LayoutTop = styled.div`
+  margin-top: ${_toCSSUnit('24px')};
+`
+const HeadingFont = styled.div`
+  color: ${color('dangol/Black_0')};
+  ${typo(KEY_NAME['H2/Bold'])};
+`
+const ContentFont = styled.div`
+  margin-top: ${_toCSSUnit('40px')};
+  margin-bottom: ${_toCSSUnit('16px')};
+  color: ${color('dangol/Black_0')};
+  ${typo(KEY_NAME['Body2/Medium'])};
+`

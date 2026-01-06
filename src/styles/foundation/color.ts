@@ -14,5 +14,5 @@ export const KEY_NAME = Object.freeze({
 
 export default function color(s: string) {
   const _KEY_NAME = KEY_NAME as Record<string, any>
-  return Object.values(_KEY_NAME).includes(s) ? `var(${s})` : 'black'
+  return Object.keys(_KEY_NAME).includes(s) ? `var(${_KEY_NAME[s]})` : 'black'
 }

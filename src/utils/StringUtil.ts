@@ -10,6 +10,13 @@ export default class StringUtil {
   static getUUID(s?: string) {
     return _.uniqueId(`${s ? s : ''}_uid_`)
   }
+  static formatPhoneNumber(value: string | undefined) {
+    if (!value) return ''
+    const nums = value.replace(/[^\d]/g, '')
+    if (nums.length <= 3) return nums
+    if (nums.length <= 7) return `${nums.slice(0, 3)}-${nums.slice(3)}`
+    return `${nums.slice(0, 3)}-${nums.slice(3, 7)}-${nums.slice(7, 11)}`
+  }
   static isHtmlCode(s: string) {
     return /<\/?[a-z][\s\S]*>/i.test(s)
   }

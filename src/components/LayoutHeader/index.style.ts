@@ -15,9 +15,13 @@ export const Wrapper = styled.div`
 `
 export const ContentInner = styled.div`
   height: ${_toCSSUnit('56px')};
-  ${Wrapper}[data-type= '${TYPE_KEYNAME.TYPE1}'] & {
+  ${Wrapper}[data-type= '${TYPE_KEYNAME['TYPE1']}'] & {
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  ${Wrapper}[data-type= '${TYPE_KEYNAME['TYPE2']}'] & {
+  }
+  ${Wrapper}[data-type= '${TYPE_KEYNAME['TYPE3']}'] & {
   }
 `
